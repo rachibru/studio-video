@@ -2,296 +2,1596 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>brunorachiele.it — Editorial Video</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    width: 1080px;
-    height: 1920px;
-    background: #070b14;
-    font-family: 'Arial Black', 'Segoe UI', Impact, sans-serif;
-    color: #ffffff;
-    overflow: hidden;
-    position: relative;
+  :root {
+    --black: #070708;
+    --white: #ffffff;
+    --blue: #0b4a9f;
+    --bg: var(--black);
+    --fg: var(--white);
+    --fg-muted: rgba(255, 255, 255, 0.56);
+    --rule: rgba(255, 255, 255, 0.22);
+    --accent: var(--blue);
+    --hl-bg: var(--blue);
+    --hl-fg: var(--white);
+    --bar-bg: rgba(255, 255, 255, 0.16);
+    --bar-fill: var(--blue);
+    --chip-bg: rgba(255, 255, 255, 0.08);
+    --plate-pad-v: 10px;
+    --plate-pad-h: 16px;
   }
 
-  /* Sfondo dinamico con griglia editoriale e bagliori */
-  .bg-grid {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  body.theme-black {
+    --bg: #070708;
+    --fg: #ffffff;
+    --fg-muted: rgba(255, 255, 255, 0.52);
+    --rule: rgba(255, 255, 255, 0.22);
+    --accent: #0b4a9f;
+    --hl-bg: #0b4a9f;
+    --hl-fg: #ffffff;
+    --bar-bg: rgba(255, 255, 255, 0.18);
+    --bar-fill: #0b4a9f;
+    --plate-pad-v: 10px;
+    --plate-pad-h: 16px;
+  }
+
+  body.theme-white {
+    --bg: #ffffff;
+    --fg: #070708;
+    --fg-muted: rgba(7, 7, 8, 0.48);
+    --rule: rgba(7, 7, 8, 0.18);
+    --accent: #0b4a9f;
+    --hl-bg: #0b4a9f;
+    --hl-fg: #ffffff;
+    --bar-bg: rgba(7, 7, 8, 0.12);
+    --bar-fill: #0b4a9f;
+    --plate-pad-v: 0px;
+    --plate-pad-h: 0px;
+  }
+
+  body.theme-blue {
+    --bg: #0b4a9f;
+    --fg: #ffffff;
+    --fg-muted: rgba(255, 255, 255, 0.62);
+    --rule: rgba(255, 255, 255, 0.28);
+    --accent: #ffffff;
+    --hl-bg: #ffffff;
+    --hl-fg: #0b4a9f;
+    --bar-bg: rgba(255, 255, 255, 0.24);
+    --bar-fill: #ffffff;
+    --plate-pad-v: 10px;
+    --plate-pad-h: 16px;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  /* Barra cromatica superiore a tutta larghezza */
+  .edge-band-top {
     position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.28) 0%, transparent 45%),
-      radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.30) 0%, transparent 50%),
-      linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px);
-    background-size: 100% 100%, 100% 100%, 70px 70px, 70px 70px;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 18px;
+    background: var(--accent);
+    z-index: 30;
+  }
+
+  /* Struttura laterale editoriale (sottile accento sul margine sinistro) */
+  .edge-spine {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 12px;
+    height: 1902px;
+    background: var(--accent);
+    opacity: 0.92;
+    z-index: 25;
+  }
+
+  /* Blocco di sfondo geometrico per stacchi grafici puliti (nessun neon, nessuna sfocatura) */
+  #accent-slab {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 1080px;
+    height: 0px;
+    background: var(--accent);
     z-index: 1;
   }
 
-  /* Copertina sfocata di sfondo che cambia */
-  #bg-cover {
-    position: absolute;
-    inset: -40px;
-    background-size: cover;
-    background-position: center;
-    filter: blur(26px) brightness(0.32);
-    opacity: 0.7;
-    z-index: 0;
-    transition: transform 0.1s linear;
-  }
-
-  /* Area sicura TikTok (Safe Zone: 260px top, 340px bottom, 110px right) */
+  /* Safe zone verticale TikTok / Reels:
+     top 200px, bottom 330px, left 64px, right 112px -> 904 x 1390 */
   .safe-zone {
     position: absolute;
-    top: 260px;
-    bottom: 340px;
-    left: 60px;
-    right: 110px;
+    top: 200px;
+    bottom: 330px;
+    left: 64px;
+    right: 112px;
     z-index: 10;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: space-between;
   }
 
-  /* Header con logo e badge LIVE */
-  .top-bar {
+  /* ---------- HEADER PULITO ---------- */
+  .header {
     width: 100%;
+  }
+
+  .header-row {
+    width: 100%;
+    height: 92px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(15, 23, 42, 0.78);
-    border: 2px solid rgba(255,255,255,0.18);
-    border-radius: 26px;
-    padding: 18px 28px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    gap: 24px;
   }
-  .logo-pill {
-    background: #ffffff;
-    padding: 10px 20px;
-    border-radius: 16px;
-    display: flex;
+
+  .logo-plate {
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: var(--plate-pad-v) var(--plate-pad-h);
+    flex-shrink: 0;
   }
-  .logo-pill img {
-    height: 54px;
+
+  /* Crop matematico del PNG 6250x6250 (area utile: L 4.5%, R 95.5%, T 16.6%, B 90.0%) */
+  .logo-crop {
+    position: relative;
+    width: 96px;
+    height: 77px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .logo-crop img {
+    position: absolute;
+    width: 105.49px;
+    height: 105.49px;
+    left: -4.75px;
+    top: -17.51px;
+    max-width: none;
     display: block;
+    image-rendering: -webkit-optimize-contrast;
   }
-  .badge-live {
-    background: #ef4444;
-    color: #fff;
-    font-size: 26px;
-    font-weight: 900;
-    padding: 10px 22px;
-    border-radius: 999px;
-    letter-spacing: 2px;
+
+  .chapter-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  .chapter-index {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--fg);
+    line-height: 1;
     display: flex;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 0 25px rgba(239, 68, 68, 0.75);
   }
-  .dot {
+
+  .chapter-square {
+    display: inline-block;
     width: 14px;
     height: 14px;
-    background: #fff;
-    border-radius: 50%;
+    background: var(--accent);
   }
 
-  /* Stage centrale: Card Prime Pagine */
-  .visual-stage {
-    width: 100%;
-    height: 760px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  .chapter-label {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--fg-muted);
+    line-height: 1;
   }
-  .cover-card {
-    width: 560px;
-    height: 740px;
-    background: rgba(255,255,255,0.08);
-    border: 4px solid rgba(255,255,255,0.28);
-    border-radius: 30px;
-    padding: 14px;
-    box-shadow: 0 35px 80px rgba(0,0,0,0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+  .header-rule-track {
+    margin-top: 24px;
+    width: 100%;
+    height: 3px;
+    background: var(--rule);
     position: relative;
     overflow: hidden;
   }
-  .cover-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 18px;
-  }
-  .cover-tag {
+
+  #header-rule-fill {
     position: absolute;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(11, 18, 32, 0.92);
-    border: 2px solid #fbbf24;
-    color: #fbbf24;
-    font-size: 28px;
-    font-weight: 900;
-    padding: 10px 28px;
-    border-radius: 999px;
-    white-space: nowrap;
-    letter-spacing: 1px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: var(--fg);
+    transform-origin: left center;
   }
 
-  /* Sottotitoli dinamici stile TikTok/CapCut */
-  .caption-wrap {
+  /* ---------- MAIN AREA (GRAPHIC + KINETIC TEXT) ---------- */
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 54px;
+    padding: 36px 0 24px 0;
+    position: relative;
+  }
+
+  /* Area grafica editoriale minimale */
+  #visual-block {
     width: 100%;
-    min-height: 220px;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  /* --- Scene 0: Segnale / Apertura --- */
+  .signal-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .signal-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+  }
+
+  .signal-bars {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 120px;
+    border-bottom: 3px solid var(--fg);
+    padding-bottom: 14px;
+  }
+
+  .signal-bar {
+    flex: 1;
+    background: var(--fg);
+    opacity: 0.24;
+  }
+
+  .signal-bar.active {
+    background: var(--blue);
+    opacity: 1;
+  }
+
+  /* --- Scene 1: Rumore / Titoli gridati --- */
+  .noise-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .noise-row {
+    width: 100%;
+    height: 36px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    gap: 14px;
   }
-  #caption {
-    font-size: 74px;
-    font-weight: 900;
-    line-height: 1.12;
+
+  .noise-block {
+    height: 100%;
+    background: #070708;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .noise-block.blue {
+    background: #0b4a9f;
+  }
+
+  .noise-block.ghost {
+    background: transparent;
+    border: 3px solid #070708;
+    color: #070708;
+  }
+
+  .noise-strike {
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #0b4a9f;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    -webkit-text-stroke: 4px #000000;
-    paint-order: stroke fill;
-    text-shadow: 0 12px 28px rgba(0,0,0,0.9);
   }
-  #caption .word {
-    display: inline-block;
-    margin: 0 8px;
+
+  /* --- Scene 2: Reveal Brand Logo --- */
+  .brand-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .hero-logo-plate {
+    background: #ffffff;
+    padding: 36px 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: left center;
+  }
+
+  .hero-logo-crop {
+    position: relative;
+    width: 310px;
+    height: 250px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .hero-logo-crop img {
+    position: absolute;
+    width: 340.66px;
+    height: 340.66px;
+    left: -15.33px;
+    top: -56.55px;
+    max-width: none;
+    display: block;
+  }
+
+  .brand-rule {
+    width: 120px;
+    height: 8px;
+    background: #ffffff;
+  }
+
+  /* --- Scene 3: Ogni mattina (3 index strips, ZERO card rotanti) --- */
+  .morning-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid #070708;
+  }
+
+  .morning-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    border-bottom: 3px solid rgba(7, 7, 8, 0.18);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .morning-strip.on {
+    border-bottom-color: #070708;
+  }
+
+  .morning-num {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(7, 7, 8, 0.36);
+    width: 72px;
+  }
+
+  .morning-strip.on .morning-num {
+    color: #0b4a9f;
+  }
+
+  .morning-title {
+    flex: 1;
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: rgba(7, 7, 8, 0.25);
+    text-transform: uppercase;
+  }
+
+  .morning-strip.on .morning-title {
+    color: #070708;
+  }
+
+  .morning-mark {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(7, 7, 8, 0.28);
+  }
+
+  .morning-strip.on .morning-mark {
+    background: #0b4a9f;
+    border-color: #0b4a9f;
+  }
+
+  /* --- Scene 4: Ogni settimana (grafico dati pulito SVG) --- */
+  .data-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .data-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  .data-header-label {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .data-header-val {
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+
+  .data-chart-box {
+    width: 100%;
+    height: 250px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 3px solid #ffffff;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 20px 0 0 0;
+    position: relative;
+  }
+
+  .data-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .data-bar-fill {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.22);
+    transform-origin: bottom center;
+  }
+
+  .data-bar-fill.blue {
+    background: #0b4a9f;
+  }
+
+  .data-bar-fill.white {
+    background: #ffffff;
+  }
+
+  .data-axis {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 19px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.56);
+    letter-spacing: 0.08em;
+  }
+
+  /* --- Scene 5: Fatti separati dai commenti --- */
+  .split-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .split-grid {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 164px;
+    border: 4px solid #ffffff;
+  }
+
+  .split-cell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 28px;
+    gap: 8px;
+  }
+
+  .split-cell.solid {
+    background: #ffffff;
+    color: #0b4a9f;
+  }
+
+  .split-cell.outline {
+    background: transparent;
     color: #ffffff;
   }
-  #caption .highlight {
-    color: #fbbf24;
-    transform: scale(1.16) rotate(-1.5deg);
-    text-shadow: 0 0 30px rgba(251, 191, 36, 0.65), 0 12px 28px rgba(0,0,0,0.95);
+
+  .split-divider {
+    width: 8px;
+    background: #070708;
+    flex-shrink: 0;
   }
 
-  /* Barra di avanzamento stile Reels */
-  .progress-wrap {
-    position: absolute;
-    bottom: 295px;
-    left: 60px;
-    right: 110px;
-    height: 14px;
-    background: rgba(255,255,255,0.18);
-    border-radius: 999px;
-    overflow: hidden;
-    z-index: 15;
+  .split-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    opacity: 0.72;
   }
-  #bar {
+
+  .split-word {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .method-row {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .method-item {
+    flex: 1;
+    border-top: 4px solid rgba(255, 255, 255, 0.28);
+    padding-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+  }
+
+  .method-item.on {
+    border-top-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* --- Scene 6: Tutto in un solo posto --- */
+  .place-visual {
+    width: 100%;
+    border-top: 8px solid #070708;
+    border-bottom: 8px solid #0b4a9f;
+    padding: 36px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .place-domain {
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #0b4a9f;
+    line-height: 1;
+  }
+
+  .place-badge {
+    background: #070708;
+    color: #ffffff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 12px 18px;
+    white-space: nowrap;
+  }
+
+  /* ---------- TESTO CINETICO GIGANTE ---------- */
+  .kinetic-wrap {
+    width: 100%;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  #kinetic-lines {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 20px;
+    row-gap: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .k-word {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--fg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+  }
+
+  .k-word.spoken {
+    color: var(--fg);
+  }
+
+  .k-word.active {
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    padding: 10px 18px 6px 18px;
+    margin: 0;
+  }
+
+  .k-word.pending {
+    opacity: 0;
+  }
+
+  /* ---------- END CARD (Scene 7: Data over noise.) ---------- */
+  #end-card {
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 54px;
+  }
+
+  .end-logo-plate {
+    background: #ffffff;
+    padding: 40px 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .end-logo-crop {
+    position: relative;
+    width: 340px;
+    height: 274px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .end-logo-crop img {
+    position: absolute;
+    width: 373.63px;
+    height: 373.63px;
+    left: -16.81px;
+    top: -62.02px;
+    max-width: none;
+    display: block;
+  }
+
+  .end-statement {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 138px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .end-word-noise {
+    background: #0b4a9f;
+    color: #ffffff;
+    padding: 8px 22px 14px 22px;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .end-url-row {
+    width: 100%;
+    border-top: 4px solid rgba(255, 255, 255, 0.24);
+    padding-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .end-url {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+  }
+
+  .end-sub {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.62);
+    text-transform: uppercase;
+  }
+
+  /* ---------- FOOTER PROGRESS BAR ---------- */
+  .footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--bar-bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ef4444, #fbbf24);
+    background: var(--bar-fill);
   }
 
-  /* Call to action finale */
-  .cta {
-    position: absolute;
-    bottom: 230px;
-    left: 60px;
-    right: 110px;
-    text-align: center;
-    font-size: 30px;
-    font-weight: 800;
-    color: #e2e8f0;
-    letter-spacing: 2px;
-    z-index: 15;
-    text-shadow: 0 4px 14px rgba(0,0,0,0.8);
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
   }
-  .cta span { color: #fbbf24; }
+
+  .footer-brand {
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  #timecode {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* End-card attiva nasconde header/main standard per impatto pulito */
+  body.is-endcard .header,
+  body.is-endcard .main-area,
+  body.is-endcard .footer-brand,
+  body.is-brand-hero .header .logo-plate {
+    visibility: hidden;
+  }
+
+  body.is-endcard #end-card {
+    display: flex;
+  }
 </style>
 </head>
-<body>
-  <div id="bg-cover"></div>
-  <div class="bg-grid"></div>
+<body class="theme-black">
+  <div id="stage">
+    <div class="edge-band-top"></div>
+    <div class="edge-spine"></div>
+    <div id="accent-slab"></div>
 
-  <div class="safe-zone">
-    <div class="top-bar">
-      <div class="logo-pill">
-        <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
-      </div>
-      <div class="badge-live"><span class="dot"></span> EDIZIONE OGGI</div>
-    </div>
+    <div class="safe-zone">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-row">
+          <div class="logo-plate">
+            <div class="logo-crop">
+              <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
+            </div>
+          </div>
+          <div class="chapter-meta">
+            <div class="chapter-index">
+              <span class="chapter-square"></span>
+              <span id="chapter-num">01 / 07</span>
+            </div>
+            <div class="chapter-label" id="chapter-label">SEGNALE</div>
+          </div>
+        </div>
+        <div class="header-rule-track">
+          <div id="header-rule-fill"></div>
+        </div>
+      </header>
 
-    <div class="visual-stage">
-      <div class="cover-card" id="card">
-        <img id="cover-img" src="https://static.brunorachiele.it/copertine/corriere-della-sera.webp" alt="Prima Pagina">
-        <div class="cover-tag" id="cover-tag">CORRIERE DELLA SERA</div>
-      </div>
-    </div>
+      <!-- MAIN CONTENT -->
+      <main class="main-area" id="main-area">
+        <section id="visual-block"></section>
+        <section class="kinetic-wrap">
+          <div id="kinetic-lines"></div>
+        </section>
+      </main>
 
-    <div class="caption-wrap">
-      <div id="caption">BRUNORACHIELE.IT</div>
+      <!-- END CARD (Data over noise.) -->
+      <section id="end-card">
+        <div class="end-logo-plate" id="end-logo-plate">
+          <div class="end-logo-crop">
+            <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
+          </div>
+        </div>
+        <div class="end-statement" id="end-statement">
+          <span id="ew-0">DATA</span>
+          <span id="ew-1">OVER</span>
+          <span id="ew-2" class="end-word-noise">NOISE.</span>
+        </div>
+        <div class="end-url-row" id="end-url-row">
+          <span class="end-url">BRUNORACHIELE.IT</span>
+          <span class="end-sub">INFORMAZIONE VERIFICATA</span>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="progress-track">
+          <div id="progress-fill"></div>
+        </div>
+        <div class="footer-meta">
+          <span class="footer-brand">BRUNORACHIELE.IT</span>
+          <span id="timecode">00:00 / 00:00</span>
+        </div>
+      </footer>
     </div>
   </div>
 
-  <div class="progress-wrap"><div id="bar"></div></div>
-  <div class="cta">TUTTI I DATI SU <span>BRUNORACHIELE.IT</span></div>
-
   <script>
-    const copertine = [
-      { nome: "CORRIERE DELLA SERA", url: "https://static.brunorachiele.it/copertine/corriere-della-sera.webp" },
-      { nome: "LA REPUBBLICA",       url: "https://static.brunorachiele.it/copertine/la-repubblica.webp" },
-      { nome: "IL SOLE 24 ORE",      url: "https://static.brunorachiele.it/copertine/il-sole-24-ore.webp" },
-      { nome: "LA STAMPA",           url: "https://static.brunorachiele.it/copertine/la-stampa.webp" },
-      { nome: "IL FATTO QUOTIDIANO", url: "https://static.brunorachiele.it/copertine/il-fatto-quotidiano.webp" }
+    const SCENE_DEFS = [
+      {
+        id: "segnale",
+        num: "01",
+        label: "IL CONTESTO",
+        theme: "black",
+        anchors: ["ogni giorno", "informazione"]
+      },
+      {
+        id: "rumore",
+        num: "02",
+        label: "IL RUMORE",
+        theme: "white",
+        anchors: ["ma tra titoli", "tra titoli", "titoli gridati"]
+      },
+      {
+        id: "brand",
+        num: "03",
+        label: "LA RISPOSTA",
+        theme: "blue",
+        anchors: ["per questo nasce", "questo nasce", "nasce brunorachiele"]
+      },
+      {
+        id: "mattina",
+        num: "04",
+        label: "OGNI MATTINA",
+        theme: "white",
+        anchors: ["ogni mattina", "prime pagine"]
+      },
+      {
+        id: "settimana",
+        num: "05",
+        label: "OGNI SETTIMANA",
+        theme: "black",
+        anchors: ["ogni settimana", "analisi dei sondaggi", "sondaggi politici"]
+      },
+      {
+        id: "metodo",
+        num: "06",
+        label: "IL METODO",
+        theme: "blue",
+        anchors: ["fatti separati", "separati dai commenti"]
+      },
+      {
+        id: "posto",
+        num: "07",
+        label: "UN SOLO POSTO",
+        theme: "white",
+        anchors: ["tutto in un solo", "un solo posto", "tutto in un"]
+      },
+      {
+        id: "endcard",
+        num: "07",
+        label: "DATA OVER NOISE",
+        theme: "black",
+        anchors: ["data over noise", "over noise"]
+      }
     ];
 
-    let data = { duration: 10, words: [] };
-    fetch("output/voce.json")
-      .then(r => r.json())
-      .then(d => { data = d; })
-      .catch(() => {});
+    const FALLBACK_COPIONE = [
+      "Ogni", "giorno,", "l'informazione", "corre.",
+      "Ma", "tra", "titoli", "gridati", "e", "opinioni", "confuse,",
+      "capire", "davvero", "cosa", "succede", "diventa", "sempre", "più", "difficile.",
+      "Per", "questo", "nasce", "brunorachiele.it.",
+      "Ogni", "mattina,", "le", "prime", "pagine", "dei", "principali", "quotidiani",
+      "e", "una", "rassegna", "stampa", "essenziale,", "senza", "rumore", "di", "fondo.",
+      "Ogni", "settimana,", "l'analisi", "dei", "sondaggi", "politici,",
+      "i", "trend", "del", "consenso", "e", "i", "dati", "verificabili,",
+      "spiegati", "con", "chiarezza.",
+      "Fatti", "separati", "dai", "commenti,", "fonti", "tracciabili", "e", "rigore", "metodologico.",
+      "Tutto", "in", "un", "solo", "posto,", "su", "brunorachiele.it.",
+      "Data", "over", "noise."
+    ];
 
-    window.setTime = function(t) {
-      const cap = document.getElementById("caption");
-      const bar = document.getElementById("bar");
-      const card = document.getElementById("card");
-      const coverImg = document.getElementById("cover-img");
-      const coverTag = document.getElementById("cover-tag");
-      const bgCover = document.getElementById("bg-cover");
+    let timelineData = { duration: 28, words: [] };
+    let scenes = [];
+    let allChunks = [];
+    let lastSceneId = null;
+    let lastChunkKey = null;
 
-      // Barra avanzamento
-      if (data.duration > 0) {
-        bar.style.width = Math.min(100, (t / data.duration) * 100) + "%";
+    function norm(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    function easeOutExpo(t) {
+      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function easeOutQuart(t) {
+      return 1 - Math.pow(1 - t, 4);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    /* Rileva se un token combacia con una frase anchor normalizzata */
+    function findPhraseWordIndex(normTokens, anchor, startFrom) {
+      const target = anchor.split(/\s+/).map(norm).filter(Boolean);
+      if (!target.length) return -1;
+      for (let i = startFrom; i <= normTokens.length - target.length; i++) {
+        let ok = true;
+        for (let j = 0; j < target.length; j++) {
+          if (normTokens[i + j] !== target[j]) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) return i;
+      }
+      // Fallback morbido: match su prefisso di concatenazione (gestisce "l'informazione" o "brunorachiele.it")
+      const targetJoined = target.join("");
+      for (let i = startFrom; i < normTokens.length; i++) {
+        let acc = "";
+        for (let k = i; k < Math.min(normTokens.length, i + target.length + 2); k++) {
+          acc += normTokens[k];
+          if (acc.includes(targetJoined)) return i;
+          if (acc.length > targetJoined.length + 6) break;
+        }
+      }
+      return -1;
+    }
+
+    function mergeBrokenDomainTokens(rawWords) {
+      const out = [];
+      for (let i = 0; i < rawWords.length; i++) {
+        const cur = rawWords[i];
+        const next = rawWords[i + 1];
+        const next2 = rawWords[i + 2];
+        const cNorm = norm(cur.word);
+
+        // "bruno" + "rachiele" + ".it" / "rachiele.it"
+        if (cNorm === "bruno" && next && norm(next.word).startsWith("rachiele")) {
+          if (next2 && norm(next2.word) === "it" && !norm(next.word).includes("it")) {
+            out.push({
+              word: "brunorachiele.it" + (/[.,!?]$/.test(next2.word) ? next2.word.slice(-1) : ""),
+              start: cur.start,
+              end: next2.end
+            });
+            i += 2;
+            continue;
+          }
+          out.push({
+            word: (cur.word + next.word).replace(/\s+/g, ""),
+            start: cur.start,
+            end: next.end
+          });
+          i += 1;
+          continue;
+        }
+
+        // "brunorachiele" + ".it"
+        if (cNorm === "brunorachiele" && next && norm(next.word) === "it") {
+          out.push({
+            word: "brunorachiele.it" + (/[.,!?]$/.test(next.word) ? next.word.slice(-1) : ""),
+            start: cur.start,
+            end: next.end
+          });
+          i += 1;
+          continue;
+        }
+
+        // "l" + "'informazione" / "l" + "'analisi"
+        if (cNorm === "l" && next && /^['’]/.test(next.word)) {
+          out.push({
+            word: cur.word + next.word,
+            start: cur.start,
+            end: next.end
+          });
+          i += 1;
+          continue;
+        }
+
+        out.push({
+          word: cur.word.trim(),
+          start: Number(cur.start),
+          end: Number(cur.end)
+        });
+      }
+      return out.filter(w => w.word.length > 0);
+    }
+
+    function buildTimeline(raw) {
+      let words = Array.isArray(raw.words) && raw.words.length
+        ? mergeBrokenDomainTokens(raw.words)
+        : FALLBACK_COPIONE.map((w, i) => ({
+            word: w,
+            start: Number((i * 0.34).toFixed(3)),
+            end: Number(((i + 1) * 0.34).toFixed(3))
+          }));
+
+      const duration = Math.max(
+        Number(raw.duration) || 0,
+        words.length ? words[words.length - 1].end + 1.2 : 10
+      );
+
+      timelineData = { duration, words };
+      const normTokens = words.map(w => norm(w.word));
+
+      // Determina gli indici di partenza di ogni scena
+      const startsIdx = new Array(SCENE_DEFS.length).fill(-1);
+      startsIdx[0] = 0;
+      let cursor = 1;
+
+      for (let s = 1; s < SCENE_DEFS.length; s++) {
+        let found = -1;
+        for (const anchor of SCENE_DEFS[s].anchors) {
+          const idx = findPhraseWordIndex(normTokens, anchor, cursor);
+          if (idx !== -1) {
+            found = idx;
+            break;
+          }
+        }
+        if (found !== -1) {
+          startsIdx[s] = found;
+          cursor = found + 1;
+        }
       }
 
-      // Cambio rapido copertine ogni 1.8 secondi + zoom fluido
-      const slideDur = 1.8;
-      const slideIdx = Math.floor(t / slideDur) % copertine.length;
-      const localT = (t % slideDur) / slideDur;
-      const currentCover = copertine[slideIdx];
-
-      if (coverImg.src !== currentCover.url) {
-        coverImg.src = currentCover.url;
-        coverTag.textContent = currentCover.nome;
-        bgCover.style.backgroundImage = `url('${currentCover.url}')`;
+      // Interpola eventuali scene non trovate (fallback sicuro)
+      for (let s = 1; s < startsIdx.length; s++) {
+        if (startsIdx[s] === -1) {
+          let nextFoundIdx = -1;
+          let nextFoundScene = startsIdx.length;
+          for (let k = s + 1; k < startsIdx.length; k++) {
+            if (startsIdx[k] !== -1) {
+              nextFoundIdx = startsIdx[k];
+              nextFoundScene = k;
+              break;
+            }
+          }
+          const prevIdx = startsIdx[s - 1];
+          const upper = nextFoundIdx !== -1 ? nextFoundIdx : words.length - 1;
+          const span = nextFoundScene - (s - 1);
+          startsIdx[s] = Math.min(upper, Math.max(prevIdx + 1, Math.round(prevIdx + (upper - prevIdx) / span)));
+        }
       }
 
-      // Animazione pop in ingresso + leggero tilt dinamico
-      const pop = localT < 0.12 ? 0.88 + (localT / 0.12) * 0.15 : 1.03 - (localT * 0.03);
-      const tilt = (slideIdx % 2 === 0 ? -1.5 : 1.5) * (1 - localT * 0.5);
-      card.style.transform = `scale(${pop.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
-      bgCover.style.transform = `scale(${(1.08 + localT * 0.06).toFixed(3)})`;
+      scenes = SCENE_DEFS.map((def, s) => {
+        const wStart = startsIdx[s];
+        const wEnd = s < SCENE_DEFS.length - 1 ? Math.max(wStart + 1, startsIdx[s + 1]) : words.length;
+        const startT = s === 0 ? 0 : words[wStart].start;
+        const endT = s < SCENE_DEFS.length - 1 ? words[startsIdx[s + 1]].start : duration + 1;
+        return {
+          ...def,
+          wordStart: wStart,
+          wordEnd: wEnd,
+          start: startT,
+          end: endT
+        };
+      });
 
-      // Sottotitoli stile TikTok (3 parole alla volta con parola attiva evidenziata)
-      if (!data.words.length) return;
-      const idx = data.words.findIndex(w => t >= w.start && t <= w.end + 0.15);
-      if (idx === -1) return;
-      const start = Math.floor(idx / 3) * 3;
-      const end = Math.min(data.words.length, start + 3);
-      cap.innerHTML = data.words.slice(start, end).map((w, i) => {
-        const isCurr = (start + i) === idx;
-        return `<span class="word ${isCurr ? 'highlight' : ''}">${w.word}</span>`;
-      }).join(" ");
+      // Costruisce chunk di testo compatti e ad alto impatto dentro ogni scena
+      allChunks = [];
+      for (let s = 0; s < scenes.length; s++) {
+        const sc = scenes[s];
+        if (sc.id === "endcard") continue;
+        let cur = [];
+        for (let i = sc.wordStart; i < sc.wordEnd; i++) {
+          const w = words[i];
+          const next = i + 1 < sc.wordEnd ? words[i + 1] : null;
+          cur.push({ ...w, globalIdx: i });
+
+          const curTextLen = cur.reduce((acc, item) => acc + item.word.length, 0);
+          const endsSentence = /[.!?;:]$/.test(w.word);
+          const endsComma = /,$/.test(w.word);
+          const pauseGap = next ? next.start - w.end : 1.0;
+          const isVeryLong = w.word.replace(/[.,!?;:]/g, "").length >= 13;
+
+          const shouldBreak =
+            !next ||
+            endsSentence ||
+            (endsComma && cur.length >= 2) ||
+            (pauseGap > 0.28 && cur.length >= 2) ||
+            cur.length >= 3 ||
+            (cur.length >= 2 && curTextLen >= 18) ||
+            (isVeryLong && cur.length >= 1 && next.word.length > 5) ||
+            (next && next.word.replace(/[.,!?;:]/g, "").length >= 13 && cur.length >= 1);
+
+          if (shouldBreak) {
+            allChunks.push({
+              sceneIdx: s,
+              key: `${s}_${cur[0].globalIdx}`,
+              words: cur,
+              start: cur[0].start,
+              end: next ? next.start : sc.end
+            });
+            cur = [];
+          }
+        }
+      }
+
+      lastSceneId = null;
+      lastChunkKey = null;
+    }
+
+    function computeFontSize(chunkWords) {
+      const longest = chunkWords.reduce((m, w) => Math.max(m, w.word.length), 0);
+      const totalChars = chunkWords.reduce((s, w) => s + w.word.length, 0);
+      // Safe width = 904px; spazio per padding della parola attiva (~44px)
+      const byLongest = Math.floor(820 / Math.max(5.2, longest * 0.69));
+      let base = Math.min(132, Math.max(68, byLongest));
+      if (chunkWords.length === 1 && longest <= 10) base = Math.min(144, base);
+      if (chunkWords.length >= 3 && totalChars >= 22) base = Math.min(base, 94);
+      if (chunkWords.length >= 3 && totalChars <= 16) base = Math.min(base, 118);
+      return base;
+    }
+
+    function renderSceneVisualTemplate(sceneId) {
+      const vb = document.getElementById("visual-block");
+      if (sceneId === "segnale") {
+        const heights = [28, 46, 72, 38, 96, 60, 108, 48, 82, 34, 68, 92, 42, 76, 54, 102, 40, 84];
+        vb.innerHTML = `
+          <div class="signal-visual">
+            <div class="signal-kicker">RASSEGNA · DATI · ANALISI</div>
+            <div class="signal-bars" id="signal-bars">
+              ${heights.map((h, i) => `<div class="signal-bar" data-h="${h}" data-i="${i}" style="height:${h}px"></div>`).join("")}
+            </div>
+          </div>`;
+      } else if (sceneId === "rumore") {
+        vb.innerHTML = `
+          <div class="noise-visual">
+            <div class="noise-row" id="nr-0">
+              <div class="noise-block" style="width:62%">TITOLO URLATO</div>
+              <div class="noise-block ghost" style="width:36%">OPINIONI</div>
+            </div>
+            <div class="noise-row" id="nr-1">
+              <div class="noise-block ghost" style="width:30%">CLAMORE</div>
+              <div class="noise-block blue" style="width:68%">ALLARME QUOTIDIANO</div>
+            </div>
+            <div class="noise-row" id="nr-2">
+              <div class="noise-block" style="width:48%">SENZA FONTI</div>
+              <div class="noise-block" style="width:50%; opacity:0.86">POLEMICA</div>
+            </div>
+            <div class="noise-strike" id="nr-strike">// RUMORE DI FONDO</div>
+          </div>`;
+      } else if (sceneId === "brand") {
+        vb.innerHTML = `
+          <div class="brand-visual">
+            <div class="hero-logo-plate" id="hero-logo-plate">
+              <div class="hero-logo-crop">
+                <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
+              </div>
+            </div>
+            <div class="brand-rule" id="brand-rule"></div>
+          </div>`;
+      } else if (sceneId === "mattina") {
+        vb.innerHTML = `
+          <div class="morning-visual">
+            <div class="morning-strip" id="ms-0">
+              <span class="morning-num">01</span>
+              <span class="morning-title">Prime pagine</span>
+              <span class="morning-mark"></span>
+            </div>
+            <div class="morning-strip" id="ms-1">
+              <span class="morning-num">02</span>
+              <span class="morning-title">Rassegna essenziale</span>
+              <span class="morning-mark"></span>
+            </div>
+            <div class="morning-strip" id="ms-2">
+              <span class="morning-num">03</span>
+              <span class="morning-title">Senza rumore</span>
+              <span class="morning-mark"></span>
+            </div>
+          </div>`;
+      } else if (sceneId === "settimana") {
+        const bars = [
+          { cls: "", h: 38 },
+          { cls: "", h: 52 },
+          { cls: "blue", h: 74 },
+          { cls: "blue", h: 64 },
+          { cls: "", h: 48 },
+          { cls: "blue", h: 86 },
+          { cls: "white", h: 98 },
+          { cls: "blue", h: 78 }
+        ];
+        vb.innerHTML = `
+          <div class="data-visual">
+            <div class="data-header">
+              <span class="data-header-label">TREND DEL CONSENSO</span>
+              <span class="data-header-val" id="data-pct">0.0%</span>
+            </div>
+            <div class="data-chart-box" id="data-chart-box">
+              ${bars.map((b, i) => `<div class="data-col"><div class="data-bar-fill ${b.cls}" data-i="${i}" data-target="${b.h}" style="height:${b.h}%"></div></div>`).join("")}
+            </div>
+            <div class="data-axis">
+              <span>S-01</span><span>S-02</span><span>S-03</span><span>S-04</span>
+              <span>S-05</span><span>S-06</span><span>S-07</span><span>S-08</span>
+            </div>
+          </div>`;
+      } else if (sceneId === "metodo") {
+        vb.innerHTML = `
+          <div class="split-visual">
+            <div class="split-grid" id="split-grid">
+              <div class="split-cell solid">
+                <span class="split-tag">01 / DATI</span>
+                <span class="split-word">Fatti</span>
+              </div>
+              <div class="split-divider"></div>
+              <div class="split-cell outline">
+                <span class="split-tag">02 / OPINIONI</span>
+                <span class="split-word">Commenti</span>
+              </div>
+            </div>
+            <div class="method-row">
+              <div class="method-item" id="mi-0">Fatti</div>
+              <div class="method-item" id="mi-1">Fonti</div>
+              <div class="method-item" id="mi-2">Metodo</div>
+            </div>
+          </div>`;
+      } else if (sceneId === "posto") {
+        vb.innerHTML = `
+          <div class="place-visual" id="place-visual">
+            <span class="place-domain">brunorachiele.it</span>
+            <span class="place-badge">TUTTO QUI</span>
+          </div>`;
+      } else {
+        vb.innerHTML = "";
+      }
+    }
+
+    function updateSceneVisual(scene, localT, duration) {
+      const p = clamp01(localT / Math.max(0.4, duration));
+      const snap = easeOutExpo(clamp01(localT / 0.28));
+
+      if (scene.id === "segnale") {
+        const bars = document.querySelectorAll("#signal-bars .signal-bar");
+        const cursor = Math.floor((localT * 6.5)) % Math.max(1, bars.length);
+        bars.forEach((bar, i) => {
+          const baseH = Number(bar.dataset.h);
+          const wave = Math.sin(localT * 7.2 + i * 0.72) * 18;
+          const h = Math.max(16, Math.min(110, baseH + wave));
+          bar.style.height = `${h.toFixed(1)}px`;
+          const isLit = i === cursor || i === (cursor - 1 + bars.length) % bars.length || i === (cursor + 1) % bars.length;
+          bar.classList.toggle("active", isLit);
+        });
+      } else if (scene.id === "rumore") {
+        [0, 1, 2].forEach(i => {
+          const row = document.getElementById(`nr-${i}`);
+          if (!row) return;
+          const rp = easeOutExpo(clamp01((localT - i * 0.12) / 0.24));
+          const dir = i % 2 === 0 ? -1 : 1;
+          const tx = (1 - rp) * 64 * dir;
+          row.style.transform = `translateX(${tx.toFixed(1)}px)`;
+          row.style.opacity = rp > 0.02 ? "1" : "0";
+        });
+        const strike = document.getElementById("nr-strike");
+        if (strike) {
+          const sp = easeOutExpo(clamp01((localT - 0.30) / 0.18));
+          strike.style.opacity = sp > 0.05 ? "1" : "0";
+          strike.style.transform = `translateX(${((1 - sp) * -22).toFixed(1)}px)`;
+        }
+      } else if (scene.id === "brand") {
+        const plate = document.getElementById("hero-logo-plate");
+        const rule = document.getElementById("brand-rule");
+        if (plate) {
+          const s = 0.9 + 0.1 * snap;
+          const ty = (1 - snap) * 28;
+          plate.style.transform = `translateY(${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
+        }
+        if (rule) {
+          const rp = easeOutExpo(clamp01((localT - 0.1) / 0.35));
+          rule.style.width = `${(48 + rp * 220).toFixed(1)}px`;
+        }
+      } else if (scene.id === "mattina") {
+        const thresholds = [0.02, 0.33, 0.66];
+        thresholds.forEach((th, i) => {
+          const el = document.getElementById(`ms-${i}`);
+          if (!el) return;
+          const on = p >= th;
+          el.classList.toggle("on", on);
+          const ep = easeOutExpo(clamp01((p - th) / 0.09));
+          el.style.transform = `translateX(${on ? ((1 - ep) * 22).toFixed(1) : "0"}px)`;
+        });
+      } else if (scene.id === "settimana") {
+        const bars = document.querySelectorAll("#data-chart-box .data-bar-fill");
+        let maxPct = 0;
+        bars.forEach((bar, i) => {
+          const target = Number(bar.dataset.target);
+          const delay = i * 0.028;
+          const bp = easeOutExpo(clamp01((p - delay) / 0.22));
+          const subtlePulse = p > 0.32 ? Math.sin(localT * 2.4 + i * 0.8) * 3.5 : 0;
+          const val = Math.max(4, Math.min(100, target * bp + subtlePulse * bp));
+          bar.style.height = `${val.toFixed(1)}%`;
+          if (val > maxPct) maxPct = val;
+        });
+        const pctEl = document.getElementById("data-pct");
+        if (pctEl) {
+          const displayVal = (easeOutQuart(clamp01(p / 0.50)) * 41.8).toFixed(1);
+          pctEl.textContent = `+${displayVal}%`;
+        }
+      } else if (scene.id === "metodo") {
+        const grid = document.getElementById("split-grid");
+        if (grid) {
+          const gp = easeOutExpo(clamp01(localT / 0.25));
+          grid.style.transform = `translateY(${((1 - gp) * 22).toFixed(1)}px)`;
+        }
+        const ths = [0.0, 0.34, 0.66];
+        ths.forEach((th, i) => {
+          const el = document.getElementById(`mi-${i}`);
+          if (el) el.classList.toggle("on", p >= th);
+        });
+      } else if (scene.id === "posto") {
+        const box = document.getElementById("place-visual");
+        if (box) {
+          const bp = easeOutExpo(clamp01(localT / 0.24));
+          box.style.transform = `translateY(${((1 - bp) * 20).toFixed(1)}px)`;
+        }
+      }
+    }
+
+    function updateEndCard(localT) {
+      const lp = easeOutExpo(clamp01(localT / 0.26));
+      const logo = document.getElementById("end-logo-plate");
+      if (logo) {
+        logo.style.transform = `translateY(${((1 - lp) * 28).toFixed(1)}px) scale(${(0.95 + 0.05 * lp).toFixed(3)})`;
+      }
+
+      const timings = [0.0, 0.22, 0.44];
+      timings.forEach((st, i) => {
+        const el = document.getElementById(`ew-${i}`);
+        if (!el) return;
+        const wp = easeOutExpo(clamp01((localT - st) / 0.16));
+        el.style.opacity = localT >= st - 0.02 ? "1" : "0";
+        el.style.transform = `translateY(${((1 - wp) * 32).toFixed(1)}px)`;
+      });
+
+      const urlRow = document.getElementById("end-url-row");
+      if (urlRow) {
+        const up = easeOutExpo(clamp01((localT - 0.35) / 0.25));
+        urlRow.style.opacity = up > 0.05 ? "1" : "0";
+        urlRow.style.transform = `translateY(${((1 - up) * 18).toFixed(1)}px)`;
+      }
+    }
+
+    function renderKineticText(chunk, t, sceneStart) {
+      const container = document.getElementById("kinetic-lines");
+      if (!chunk || !chunk.words.length) {
+        container.innerHTML = "";
+        lastChunkKey = null;
+        return;
+      }
+
+      if (lastChunkKey !== chunk.key) {
+        const fSize = computeFontSize(chunk.words);
+        container.style.fontSize = `${fSize}px`;
+        container.innerHTML = chunk.words
+          .map((w, i) => `<span class="k-word" id="kw-${i}">${escapeHtml(w.word)}</span>`)
+          .join(" ");
+        lastChunkKey = chunk.key;
+      }
+
+      // Trova parola attiva nel chunk corrente
+      let activeIdx = -1;
+      for (let i = 0; i < chunk.words.length; i++) {
+        const w = chunk.words[i];
+        const nextStart = i + 1 < chunk.words.length ? chunk.words[i + 1].start : w.end + 0.35;
+        if (t >= w.start - 0.02 && t < nextStart) {
+          activeIdx = i;
+          break;
+        }
+      }
+      if (activeIdx === -1 && t >= chunk.words[chunk.words.length - 1].start - 0.02) {
+        activeIdx = chunk.words.length - 1;
+      }
+      // Su frame 0 (prima dell'attacco vocale) mostra subito la prima parola per un gancio netto
+      const isIntroHold = t <= 0.06 && chunk.words[0].globalIdx === 0;
+      if (activeIdx === -1 && isIntroHold) {
+        activeIdx = 0;
+      }
+
+      chunk.words.forEach((w, i) => {
+        const el = document.getElementById(`kw-${i}`);
+        if (!el) return;
+
+        const revealed = isIntroHold && i === 0 ? true : t >= w.start - 0.02;
+        if (!revealed) {
+          el.className = "k-word pending";
+          el.style.transform = "translateY(28px) scale(0.95)";
+          return;
+        }
+
+        const isActive = i === activeIdx;
+        el.className = isActive ? "k-word active" : "k-word spoken";
+
+        const since = isIntroHold && i === 0 ? 1 : Math.max(0, t - (w.start - 0.02));
+        const snap = easeOutExpo(clamp01(since / 0.12));
+        const ty = (1 - snap) * 28;
+        const sc = 0.94 + 0.06 * snap;
+        el.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      });
+
+      // Micro-snap del blocco intero al cambio scena
+      const scSnap = easeOutExpo(clamp01((t - sceneStart) / 0.14));
+      container.style.transform = `translateX(${((1 - scSnap) * 18).toFixed(1)}px)`;
+    }
+
+    window.setTime = function(tRaw) {
+      const t = Math.max(0, Number(tRaw) || 0);
+      if (!scenes.length) buildTimeline({});
+
+      const dur = timelineData.duration || 1;
+      const pct = Math.min(100, (t / dur) * 100);
+      document.getElementById("progress-fill").style.width = `${pct.toFixed(3)}%`;
+      document.getElementById("timecode").textContent = `${formatTime(t)} / ${formatTime(dur)}`;
+
+      // Seleziona scena corrente (stacco netto)
+      let sceneIdx = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        if (t >= scenes[i].start) sceneIdx = i;
+      }
+      const scene = scenes[sceneIdx];
+      const localT = Math.max(0, t - scene.start);
+      const sceneDur = Math.max(0.5, scene.end - scene.start);
+
+      if (lastSceneId !== scene.id) {
+        const extraCls = scene.id === "endcard" ? " is-endcard" : (scene.id === "brand" ? " is-brand-hero" : "");
+        document.body.className = `theme-${scene.theme}${extraCls}`;
+        document.getElementById("chapter-num").textContent = `${scene.num} / 07`;
+        document.getElementById("chapter-label").textContent = scene.label;
+        lastChunkKey = null;
+        if (scene.id !== "endcard") {
+          renderSceneVisualTemplate(scene.id);
+        }
+        lastSceneId = scene.id;
+      }
+
+      // Linea header che si disegna di scatto ad ogni cambio scena
+      const ruleFill = document.getElementById("header-rule-fill");
+      ruleFill.style.transform = `scaleX(${easeOutExpo(clamp01(localT / 0.24)).toFixed(3)})`;
+
+      // Slab geometrico minimale sul bordo inferiore per dare profondita' ai tagli
+      const slab = document.getElementById("accent-slab");
+      const slabPulse = scene.id === "endcard" ? 28 : (scene.id === "brand" ? 18 : 0);
+      slab.style.height = `${slabPulse}px`;
+
+      if (scene.id === "endcard") {
+        updateEndCard(localT);
+        return;
+      }
+
+      updateSceneVisual(scene, localT, sceneDur);
+
+      // Trova il chunk vocale attivo dentro la scena corrente
+      const sceneChunks = allChunks.filter(c => c.sceneIdx === sceneIdx);
+      let activeChunk = sceneChunks[0] || null;
+      for (let i = 0; i < sceneChunks.length; i++) {
+        if (t >= sceneChunks[i].start - 0.02) activeChunk = sceneChunks[i];
+      }
+      renderKineticText(activeChunk, t, scene.start);
     };
+
+    // Inizializzazione immediata + caricamento sincronizzato di output/voce.json
+    buildTimeline({});
+    window.setTime(0);
+
+    fetch("output/voce.json", { cache: "no-store" })
+      .then(r => {
+        if (!r.ok) throw new Error("voce.json non disponibile");
+        return r.json();
+      })
+      .then(d => {
+        buildTimeline(d);
+        window.setTime(0);
+      })
+      .catch(() => {
+        // Mantiene il fallback da copione.txt per anteprima statica
+      });
+
+    // Modalita' anteprima manuale opzionale (?preview=1) — mai attiva nel rendering CI
+    if (window.location.search.includes("preview=1")) {
+      const startPerf = performance.now();
+      function tick(now) {
+        const elapsed = ((now - startPerf) / 1000) % (timelineData.duration || 26);
+        window.setTime(elapsed);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
   </script>
 </body>
 </html>
