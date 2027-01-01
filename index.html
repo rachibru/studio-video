@@ -7,81 +7,244 @@
   body {
     width: 1080px;
     height: 1920px;
-    background: linear-gradient(160deg, #0b1220 0%, #162238 100%);
-    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #070b14;
+    font-family: 'Arial Black', 'Segoe UI', Impact, sans-serif;
     color: #ffffff;
     overflow: hidden;
+    position: relative;
+  }
+
+  /* Sfondo dinamico con griglia editoriale e bagliori */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.30) 0%, transparent 50%),
+      linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px);
+    background-size: 100% 100%, 100% 100%, 70px 70px, 70px 70px;
+    z-index: 1;
+  }
+
+  /* Copertina sfocata di sfondo che cambia */
+  #bg-cover {
+    position: absolute;
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) brightness(0.32);
+    opacity: 0.7;
+    z-index: 0;
+    transition: transform 0.1s linear;
+  }
+
+  /* Area sicura TikTok (Safe Zone: 260px top, 340px bottom, 110px right) */
+  .safe-zone {
+    position: absolute;
+    top: 260px;
+    bottom: 340px;
+    left: 60px;
+    right: 110px;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 120px 80px;
   }
-  .logo-box {
-    background: rgba(255,255,255,0.95);
-    padding: 28px 48px;
-    border-radius: 28px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+
+  /* Header con logo e badge LIVE */
+  .top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.78);
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 26px;
+    padding: 18px 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
   }
-  .logo-box img {
-    height: 100px;
+  .logo-pill {
+    background: #ffffff;
+    padding: 10px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+  }
+  .logo-pill img {
+    height: 54px;
     display: block;
   }
-  .subtitle-stage {
-    flex: 1;
+  .badge-live {
+    background: #ef4444;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    padding: 10px 22px;
+    border-radius: 999px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.75);
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  /* Stage centrale: Card Prime Pagine */
+  .visual-stage {
+    width: 100%;
+    height: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .cover-card {
+    width: 560px;
+    height: 740px;
+    background: rgba(255,255,255,0.08);
+    border: 4px solid rgba(255,255,255,0.28);
+    border-radius: 30px;
+    padding: 14px;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+  .cover-tag {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 18, 32, 0.92);
+    border: 2px solid #fbbf24;
+    color: #fbbf24;
+    font-size: 28px;
+    font-weight: 900;
+    padding: 10px 28px;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  /* Sottotitoli dinamici stile TikTok/CapCut */
+  .caption-wrap {
+    width: 100%;
+    min-height: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    width: 100%;
   }
   #caption {
-    font-size: 76px;
-    font-weight: 800;
-    line-height: 1.2;
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1.12;
     text-transform: uppercase;
     letter-spacing: 1px;
-    text-shadow: 0 8px 30px rgba(0,0,0,0.65);
-    padding: 20px;
+    -webkit-text-stroke: 4px #000000;
+    paint-order: stroke fill;
+    text-shadow: 0 12px 28px rgba(0,0,0,0.9);
+  }
+  #caption .word {
+    display: inline-block;
+    margin: 0 8px;
+    color: #ffffff;
   }
   #caption .highlight {
     color: #fbbf24;
+    transform: scale(1.16) rotate(-1.5deg);
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.65), 0 12px 28px rgba(0,0,0,0.95);
   }
-  .footer {
-    font-size: 36px;
-    font-weight: 600;
-    color: #94a3b8;
-    letter-spacing: 2px;
-  }
-  .bar-wrap {
+
+  /* Barra di avanzamento stile Reels */
+  .progress-wrap {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 18px;
-    background: rgba(255,255,255,0.12);
+    bottom: 295px;
+    left: 60px;
+    right: 110px;
+    height: 14px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    overflow: hidden;
+    z-index: 15;
   }
   #bar {
     height: 100%;
     width: 0%;
-    background: #fbbf24;
+    background: linear-gradient(90deg, #ef4444, #fbbf24);
   }
+
+  /* Call to action finale */
+  .cta {
+    position: absolute;
+    bottom: 230px;
+    left: 60px;
+    right: 110px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #e2e8f0;
+    letter-spacing: 2px;
+    z-index: 15;
+    text-shadow: 0 4px 14px rgba(0,0,0,0.8);
+  }
+  .cta span { color: #fbbf24; }
 </style>
 </head>
 <body>
-  <div class="logo-box">
-    <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
+  <div id="bg-cover"></div>
+  <div class="bg-grid"></div>
+
+  <div class="safe-zone">
+    <div class="top-bar">
+      <div class="logo-pill">
+        <img src="https://static.brunorachiele.it/logo.png" alt="brunorachiele.it">
+      </div>
+      <div class="badge-live"><span class="dot"></span> EDIZIONE OGGI</div>
+    </div>
+
+    <div class="visual-stage">
+      <div class="cover-card" id="card">
+        <img id="cover-img" src="https://static.brunorachiele.it/copertine/corriere-della-sera.webp" alt="Prima Pagina">
+        <div class="cover-tag" id="cover-tag">CORRIERE DELLA SERA</div>
+      </div>
+    </div>
+
+    <div class="caption-wrap">
+      <div id="caption">BRUNORACHIELE.IT</div>
+    </div>
   </div>
 
-  <div class="subtitle-stage">
-    <div id="caption">BRUNORACHIELE.IT</div>
-  </div>
-
-  <div class="footer">BRUNORACHIELE.IT</div>
-  <div class="bar-wrap"><div id="bar"></div></div>
+  <div class="progress-wrap"><div id="bar"></div></div>
+  <div class="cta">TUTTI I DATI SU <span>BRUNORACHIELE.IT</span></div>
 
   <script>
-    let data = { duration: 5, words: [] };
+    const copertine = [
+      { nome: "CORRIERE DELLA SERA", url: "https://static.brunorachiele.it/copertine/corriere-della-sera.webp" },
+      { nome: "LA REPUBBLICA",       url: "https://static.brunorachiele.it/copertine/la-repubblica.webp" },
+      { nome: "IL SOLE 24 ORE",      url: "https://static.brunorachiele.it/copertine/il-sole-24-ore.webp" },
+      { nome: "LA STAMPA",           url: "https://static.brunorachiele.it/copertine/la-stampa.webp" },
+      { nome: "IL FATTO QUOTIDIANO", url: "https://static.brunorachiele.it/copertine/il-fatto-quotidiano.webp" }
+    ];
+
+    let data = { duration: 10, words: [] };
     fetch("output/voce.json")
       .then(r => r.json())
       .then(d => { data = d; })
@@ -90,17 +253,43 @@
     window.setTime = function(t) {
       const cap = document.getElementById("caption");
       const bar = document.getElementById("bar");
+      const card = document.getElementById("card");
+      const coverImg = document.getElementById("cover-img");
+      const coverTag = document.getElementById("cover-tag");
+      const bgCover = document.getElementById("bg-cover");
+
+      // Barra avanzamento
       if (data.duration > 0) {
         bar.style.width = Math.min(100, (t / data.duration) * 100) + "%";
       }
+
+      // Cambio rapido copertine ogni 1.8 secondi + zoom fluido
+      const slideDur = 1.8;
+      const slideIdx = Math.floor(t / slideDur) % copertine.length;
+      const localT = (t % slideDur) / slideDur;
+      const currentCover = copertine[slideIdx];
+
+      if (coverImg.src !== currentCover.url) {
+        coverImg.src = currentCover.url;
+        coverTag.textContent = currentCover.nome;
+        bgCover.style.backgroundImage = `url('${currentCover.url}')`;
+      }
+
+      // Animazione pop in ingresso + leggero tilt dinamico
+      const pop = localT < 0.12 ? 0.88 + (localT / 0.12) * 0.15 : 1.03 - (localT * 0.03);
+      const tilt = (slideIdx % 2 === 0 ? -1.5 : 1.5) * (1 - localT * 0.5);
+      card.style.transform = `scale(${pop.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+      bgCover.style.transform = `scale(${(1.08 + localT * 0.06).toFixed(3)})`;
+
+      // Sottotitoli stile TikTok (3 parole alla volta con parola attiva evidenziata)
       if (!data.words.length) return;
       const idx = data.words.findIndex(w => t >= w.start && t <= w.end + 0.15);
       if (idx === -1) return;
-      const start = Math.max(0, idx - 1);
+      const start = Math.floor(idx / 3) * 3;
       const end = Math.min(data.words.length, start + 3);
       cap.innerHTML = data.words.slice(start, end).map((w, i) => {
         const isCurr = (start + i) === idx;
-        return `<span class="${isCurr ? 'highlight' : ''}">${w.word}</span>`;
+        return `<span class="word ${isCurr ? 'highlight' : ''}">${w.word}</span>`;
       }).join(" ");
     };
   </script>
